@@ -1,0 +1,158 @@
+/* The whole look is set by these few values. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#faf9f6,#17191b);
+  --ink:light-dark(#222528,#e6e5e2);
+  --soft:light-dark(#666b70,#a2a6aa);
+  --line:light-dark(#e0dfdd,#34383b);
+  --card:light-dark(#fff,#1d2022);
+  --accent:light-dark(#1f5673,#8fc3dc);
+  --text:Baskervville,Baskerville,Georgia,serif;
+  --head:var(--text);
+  --name-size:3em; /* your name: this size on the home page, smaller at the top of the others */
+  --size:18px; --lead:1.6; --weight:400;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--size)/var(--lead) var(--text);overflow-x:clip;font-variant-numeric:oldstyle-nums}
+header,main,footer{max-width:1040px;margin-inline:auto;padding-inline:24px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:24px;top:8px}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;padding-block:30px 0}
+header a{color:var(--soft);text-decoration:none;display:inline-block;padding-block:8px}
+header a:hover,header a[aria-current]{color:var(--ink)}
+header a[aria-current]{box-shadow:inset 0 -1px var(--accent)}
+header>a{color:var(--ink);font-size:1.3em;line-height:1.35;padding-block:0}
+/* Your name: italic text font, with a MonteCarlo S and an Imperial Script G of the same height */
+.name{font-family:var(--text);font-style:italic;letter-spacing:0;white-space:nowrap}
+.name i{font-style:normal;line-height:0}
+.name .s{font-family:MonteCarlo,var(--text);font-size:1.296em}
+.name .g{font-family:"Imperial Script",var(--text);font-size:1.35em;margin-left:-.05em}
+nav{display:flex;flex-wrap:wrap;gap:0 28px}
+
+main{padding-block:clamp(48px,8vw,96px)}
+h1,h2,h3{font-family:var(--head);font-weight:var(--weight);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.3em;letter-spacing:-.01em}
+.home h1{font-size:var(--name-size);line-height:1.35}
+h2{font-size:1.45em}
+h3{font-size:1.1em;line-height:1.3;margin-top:8px}
+p,ul,ol,dl{margin:0}
+.role,.soft,figcaption,dt,dd span{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:2px 24px}
+
+/* With a picture beside it, text keeps to the left column. Without one, it
+   takes the full width. Adding or removing a picture switches this by itself. */
+section{display:grid;grid-template-columns:minmax(0,620px) minmax(0,1fr);gap:0 64px;align-items:start}
+section>div{grid-column:1;display:grid;gap:18px}
+section>figure{grid-column:2}
+section:not(:has(>figure:not(.wide)))>div{grid-column:1/-1}
+section+section{margin-top:clamp(48px,6vw,76px)}
+
+figure{margin:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.82em;line-height:1.4;margin-top:10px}
+.questions{margin:0;padding-left:1.2em;display:grid;gap:8px}
+blockquote{margin:0;display:grid;gap:6px}
+blockquote p:first-child{font-style:italic;font-size:1.12em}
+section>figure.wide{grid-column:1/-1;margin-top:32px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+
+/* The portrait is shown small, and can't be dragged, selected or right-clicked as a picture */
+.home>.portrait{width:100%;max-width:220px;justify-self:end}
+.portrait img{pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Banner between the menu and the title, edge to edge. The picture is cropped
+   to a slim strip; build.py sets which part stays visible. */
+.banner{margin-top:26px}
+.banner img{height:clamp(130px,20vw,270px);object-fit:cover}
+.banner figcaption{max-width:1040px;margin:8px auto 0;padding-inline:24px;font-size:.72em}
+.banner figcaption a{color:inherit}
+.banner+main{padding-top:clamp(36px,5vw,60px)}
+
+/* Dated lines, for the CV, news, teaching and outreach */
+dl{display:grid;gap:14px}
+dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 20px}
+dd{margin:0}
+dd span{display:block}
+
+/* Publications */
+.pubs{padding:0 0 0 38px;display:grid;gap:18px}
+.pubs li{padding-left:6px}
+.pubs li::marker{color:var(--soft);font-variant-numeric:lining-nums tabular-nums}
+.pubs span{display:block;color:var(--soft)}
+.pubs b{font-weight:400;color:var(--ink)}
+.pubs span{font-variant-numeric:lining-nums}
+
+/* Other things I love: small separate cards and prints, each kind with its icon.
+   For more or fewer items across, change the first number in "columns". */
+.gallery{list-style:none;padding:0;margin-top:14px;columns:7 112px;gap:16px;font-size:.72em;line-height:1.3}
+.gallery li{break-inside:avoid;margin-bottom:16px;padding:9px 9px 10px;background:var(--card);border:1px solid var(--line)}
+.gallery i{display:block;text-wrap:balance}
+.gallery span{display:block;color:var(--soft);font-size:.92em;margin-top:2px}
+.gallery li::before{content:"";display:block;width:15px;height:15px;margin-bottom:5px;background:var(--accent);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.gallery .picture{padding:6px 6px 5px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;align-items:center}
+.gallery .picture a{grid-column:1/-1;order:-1;cursor:zoom-in}
+.gallery .picture img{display:block;width:100%;height:auto}
+.gallery .picture::before{width:13px;height:13px;margin:0}
+.gallery .picture span{margin:0}
+.gallery .book{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.300%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 6.5C10 4.9 6.6 4.4 3 4.8v13.4c3.6-.4 7 .1 9 1.7 2-1.6 5.4-2.1 9-1.7V4.8c-3.6-.4-7 .1-9 1.700zM12 6.500v13.400%22/%3E%3C/svg%3E")}
+.gallery .book::before{content:""/"Book: "}
+.gallery .music{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.300%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M9 17.500V5.500l10.500-2v12%22/%3E%3Cellipse cx=%226.500%22 cy=%2217.500%22 rx=%222.500%22 ry=%222.100%22/%3E%3Cellipse cx=%2217%22 cy=%2215.500%22 rx=%222.500%22 ry=%222.100%22/%3E%3C/svg%3E")}
+.gallery .music::before{content:""/"Music: "}
+.gallery .art{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.300%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M3.500 6.500h17v14h-17zM6.500 9.500h11v8h-11zM8.500 6.500 12 2.800l3.500 3.700%22/%3E%3C/svg%3E")}
+.gallery .art::before{content:""/"Art: "}
+.gallery .place{--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.300%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2.500 19.500 9 7.500l4.200 7.700M11.500 19.500l5-8.500 5 8.500zM2.500 19.500h9%22/%3E%3Ccircle cx=%2217.500%22 cy=%225.500%22 r=%221.900%22/%3E%3C/svg%3E")}
+.gallery .place::before{content:""/"Place: "}
+/* gallery.js sorts the cards into level columns. Any few pixels left over go between the cards. */
+.gallery.level{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.level ul{list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between;gap:inherit}
+.gallery.level li{margin-bottom:0}
+@media(max-width:520px){.gallery{columns:3;gap:10px;font-size:.76em}.gallery li{margin-bottom:10px;padding-inline:7px;hyphens:auto;overflow-wrap:break-word}.gallery .picture{grid-template-columns:minmax(0,1fr)}}
+
+/* A picture opened larger. --ratio is its width divided by its height, set by gallery.js. */
+.viewer{width:min(94vw,800px*min(1,var(--ratio,1)),(100dvh - 130px)*var(--ratio,1));max-width:none;max-height:none;padding:0;border:0;background:none;color:#e6e5e2;overflow:visible}
+.viewer::backdrop{background:rgb(16 18 20/.93)}
+.viewer img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio,1);background:center/cover no-repeat;color:transparent;cursor:zoom-out}
+.viewer div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;padding-top:8px;line-height:1.35}
+.viewer button{color:inherit;flex:none}
+
+button{font:inherit;color:var(--accent);background:none;border:0;padding:8px 0;cursor:pointer;justify-self:start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+footer{color:var(--soft);font-size:.85em;padding-block:0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px}
+
+@media(max-width:940px){
+  section{grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:0 40px}
+}
+@media(max-width:640px){
+  section{grid-template-columns:minmax(0,1fr)}
+  section>figure{grid-column:1;margin-top:28px;max-width:420px}
+  section>figure.wide{max-width:none}
+  .home>.portrait{max-width:200px;justify-self:start}
+  .home h1{font-size:min(11.3vw,var(--name-size))}
+}
+/* The portrait stays beside your name until the screen is phone-sized */
+@media(min-width:440px) and (max-width:640px){
+  .home{grid-template-columns:minmax(0,1fr) 150px;gap:0 28px}
+  .home>figure{grid-column:2;margin-top:0}
+}
+@media(max-width:520px){
+  :root{--shrink:.94}
+  body{font-size:calc(var(--size)*var(--shrink))}
+  nav{gap:0 20px}
+  dl div{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  :root,:root[data-theme]{color-scheme:light}
+  body{font-size:10.5pt;background:none;padding:0!important}
+  nav,footer,button,figure,.skip{display:none!important}
+  header,main{padding:0;max-width:none}
+  main{padding-top:12pt}
+  section{display:block}section+section{margin-top:16pt}
+  section>div{gap:7pt}dl,.pubs{gap:6pt}dl div{grid-template-columns:75pt 1fr}
+  h2{break-after:avoid}dl div,li{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
