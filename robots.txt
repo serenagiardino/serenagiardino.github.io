@@ -3,3 +3,5 @@ Disallow: /
 
 User-agent: *
 Disallow: /images/
+
+Sitemap: https://serenagiardino.github.io/sitemap.xml
